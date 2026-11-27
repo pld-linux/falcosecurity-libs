@@ -1,5 +1,5 @@
---- libs-0.22.1/userspace/libscap/libscap.pc.in.orig	2025-10-20 12:37:34.000000000 +0200
-+++ libs-0.22.1/userspace/libscap/libscap.pc.in	2025-11-03 22:24:52.356817472 +0100
+--- libs-0.26.1/userspace/libscap/libscap.pc.in.orig
++++ libs-0.26.1/userspace/libscap/libscap.pc.in
 @@ -1,6 +1,6 @@
 -prefix=${pcfiledir}/@PKGCONFIG_RELATIVE_PREFIX@
 -libdir=${prefix}/@CMAKE_INSTALL_LIBDIR@
@@ -10,15 +10,15 @@
  
  Name: libscap
  Description: lib for System CAPture
-@@ -8,5 +8,5 @@ Version: @FALCOSECURITY_LIBS_VERSION@
+@@ -9,5 +9,5 @@
  
  Requires: @LIBSCAP_PKGCONFIG_REQUIRES@
  Requires.private: @LIBSCAP_PKGCONFIG_REQUIRES_PRIVATE@
 -Libs: -L${libdir} @LIBSCAP_LINK_LIBDIRS_FLAGS@ @LIBSCAP_LINK_LIBRARIES_FLAGS@
 +Libs: -L${libdir} @LIBSCAP_LINK_LIBRARIES_FLAGS@
- Cflags: -I${includedir} -I${includedir}/libscap -I${includedir}/driver
---- libs-0.22.1/userspace/libsinsp/libsinsp.pc.in.orig	2025-10-20 12:37:34.000000000 +0200
-+++ libs-0.22.1/userspace/libsinsp/libsinsp.pc.in	2025-11-03 22:25:50.963166641 +0100
+ Cflags: -I${includedir}
+--- libs-0.26.1/userspace/libsinsp/libsinsp.pc.in.orig
++++ libs-0.26.1/userspace/libsinsp/libsinsp.pc.in
 @@ -1,6 +1,6 @@
 -prefix=${pcfiledir}/@PKGCONFIG_RELATIVE_PREFIX@
 -libdir=${prefix}/@CMAKE_INSTALL_LIBDIR@
@@ -29,10 +29,10 @@
  
  Name: libsinsp
  Description: lib for System INSPection
-@@ -8,5 +8,5 @@ Version: @FALCOSECURITY_LIBS_VERSION@
+@@ -9,5 +9,5 @@
  
  Requires: libscap @LIBSINSP_REQUIRES@
  Requires.private: @LIBSINSP_REQUIRES_PRIVATE@
 -Libs: -L${libdir} @SINSP_PKG_CONFIG_LIBDIRS@ @SINSP_PKG_CONFIG_LIBS@
 +Libs: -L${libdir} @SINSP_PKG_CONFIG_LIBS@
- Cflags: -I${includedir} -I${includedir}/libsinsp -I${includedir}/driver @SINSP_PKG_CONFIG_INCLUDES@
+ Cflags: -I${includedir} @SINSP_PKG_CONFIG_INCLUDES@
