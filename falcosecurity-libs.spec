@@ -20,9 +20,10 @@ Patch0:		%{name}-syscalls.patch
 Patch1:		%{name}-link.patch
 Patch3:		%{name}-pc.patch
 URL:		https://github.com/falcosecurity/libs
-BuildRequires:	cmake >= 3.12
+BuildRequires:	cmake >= 3.24
 BuildRequires:	jsoncpp-devel
 BuildRequires:	re2-devel
+BuildRequires:	rpmbuild(macros) >= 1.605
 BuildRequires:	tbb-devel
 BuildRequires:	uthash-devel
 BuildRequires:	valijson-devel
@@ -50,11 +51,11 @@ działających z tym samym rodzajem danych.
 Summary:	Header files for Falco libraries
 Summary(pl.UTF-8):	Pliki nagłówkowe bibliotek Falco
 Group:		Development/Libraries
-Requires:	%{name} = %{version}-%{release}
-Requires:	jsoncpp-devel
-Requires:	re2-devel
-Requires:	tbb-devel
-Requires:	zlib-devel
+Requires:	%{name}%{?_isa} = %{version}-%{release}
+Requires:	jsoncpp-devel%{?_isa}
+Requires:	re2-devel%{?_isa}
+Requires:	tbb-devel%{?_isa}
+Requires:	zlib-devel%{?_isa}
 
 %description devel
 Header files for Falco library.
@@ -71,9 +72,7 @@ Pliki nagłówkowe biblioteki Falco.
 cp -p %{_includedir}/uthash.h userspace/libscap/uthash.h
 
 %build
-install -d build
-cd build
-%cmake .. \
+%cmake -B build \
 	-DBUILD_DRIVER=OFF \
 	-DBUILD_SHARED_LIBS=ON \
 	-DBUILD_LIBSCAP_EXAMPLES=OFF \
@@ -81,11 +80,11 @@ cd build
 	-DCMAKE_INSTALL_INCLUDEDIR=include \
 	-DCMAKE_INSTALL_LIBDIR=%{_lib} \
 	-DCREATE_TEST_TARGETS=OFF \
-	-DFALCOSECURITY_LIBS_VERSION=%{version} \
 	-DENABLE_DKMS=OFF \
+	-DFALCOSECURITY_LIBS_VERSION=%{version} \
 	-DUSE_BUNDLED_DEPS=OFF
 
-%{__make}
+%{__make} -C build
 
 %install
 rm -rf $RPM_BUILD_ROOT
